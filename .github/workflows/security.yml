@@ -80,26 +80,25 @@ jobs:
           category: trivy-fs
 
   # Weekly SBOM snapshot (CycloneDX)
+  # Same tool as release.yml (ADR 0005): syft reads package-lock.json directly.
+  # cyclonedx-npm shells out to `npm ls`, which exits 1 on the hosted runner.
   sbom:
     name: 📦 Weekly SBOM
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v6
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
+      - name: Set date
+        id: date
+        run: echo "today=$(date +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
 
       - name: Generate npm SBOM
-        run: |
-          DATE=$(date +%Y-%m-%d)
-          npx --yes @cyclonedx/cyclonedx-npm \
-            --output-format JSON \
-            --output-file sbom-npm-${DATE}.json
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: cyclonedx-json
+          output-file: sbom-npm-${{ steps.date.outputs.today }}.json
+          upload-artifact: false
 
       - name: Upload SBOM artifact
         uses: actions/upload-artifact@v7
