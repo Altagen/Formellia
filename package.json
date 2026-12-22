@@ -61,7 +61,7 @@
     "juice": "^12.1.2",
     "lucia": "^3",
     "lucide-react": "^1.77.0",
-    "nanoid": "^5.1.16",
+    "nanoid": "^6.0.2",
     "next": "^16.4.5",
     "node-cron": "^4.6.0",
     "pg": "latest",
@@ -88,14 +88,14 @@
     "@types/pg": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
-    "@vitest/coverage-v8": "^4.1.10",
+    "@vitest/coverage-v8": "^5.1.2",
     "dotenv-cli": "^11.0.0",
     "drizzle-kit": "latest",
     "husky": "^9.1.7",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.8"
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "vite": "^8.0.16",
@@ -103,6 +103,11 @@
     "cross-spawn": "^7.0.6",
     "undici": "^7.28.0",
     "esbuild": "^0.28.1",
-    "postcss": "^8.5.10"
+    "postcss": "^8.5.10",
+    "cheerio": {
+      "parse5": "^8.1.1",
+      "parse5-htmlparser2-tree-adapter": "^8.0.2",
+      "parse5-parser-stream": "^8.1.1"
+    }
   }
 }

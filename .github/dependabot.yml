@@ -37,6 +37,14 @@ updates:
         patterns:
           - "eslint*"
           - "@next/eslint*"
+      # Lockstep packages: a lone bump breaks typecheck (tiptap) or peer deps (vitest).
+      tiptap:
+        patterns:
+          - "@tiptap/*"
+      vitest:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
 
   # GitHub Actions
   - package-ecosystem: "github-actions"
